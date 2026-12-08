@@ -1,10 +1,12 @@
-module pam_keepassxc 1.0;
+module pam_keepassxc 1.1;
 
 require {
 	type xdm_t;
 	type systemd_unit_file_t;
+	type config_home_t;
 	class service status;
 }
 
 #============= xdm_t ==============
 allow xdm_t systemd_unit_file_t:service status;
+allow xdm_t config_home_t:service status;

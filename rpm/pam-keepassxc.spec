@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           pam-keepassxc
-Version:        0.2.1
+Version:        0.2.2
 Release:        1%{?dist}
 Summary:        PAM module for auto-unlocking KeePassXC (including KDE & fingerprint support)
 License:        MPL-2.0 AND GPL-3.0-or-later
@@ -56,6 +56,10 @@ install -Dm0644 "pam_keepassxc.pp" "%{buildroot}%{_datadir}/selinux/packages/pam
 %{_datadir}/selinux/packages/pam_keepassxc.pp
 
 %changelog
+* Tue Dec 08 2026 a.key <a.key@moronet.pl> - 0.2.2-1
+- Order keepassxc.service after ssh-agent.socket (Wants/After) for SSH agent support
+- Allow xdm_t SELinux service status queries on config_home_t user-local unit files
+
 * Wed Oct 28 2026 a.key <a.key@moronet.pl> - 0.2.1-1
 - Add SELinux policy module to allow xdm_t service status queries on cold login
 
