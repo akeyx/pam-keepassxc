@@ -1,6 +1,7 @@
 [Unit]
 Description=KeePassXC
-After=graphical-session.target
+After=graphical-session.target ssh-agent.socket
+Wants=ssh-agent.socket
 
 [Service]
 Type=dbus
